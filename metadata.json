@@ -1,0 +1,6 @@
+{
+  "name": "WorkPilot AI",
+  "description": "Turn everyday conversations into intelligent business actions. Enterprise meeting analysis, task management, email drafting, reports, and workspace AI assistant.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

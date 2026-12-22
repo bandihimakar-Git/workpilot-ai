@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment variables & secrets (keep only .env.example)
+.env
+.env.*
+!.env.example
+
+# Firebase Admin SDK / service account credentials & private keys
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+credentials.json
+client_secret*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local Firebase & runtime logs
+firebase-debug.log*
+firestore-debug.log*
+auth-debug.log*
+ui-debug.log*
+.firebase/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun-debug.log*
+
+# Local user data, backups & temporary exports
+.data/
+exports/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+
+# Workspace & editor artifacts
+.aistudio/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wp-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#090D1A" />
+  <rect x="6" y="6" width="52" height="52" rx="13" fill="url(#wp-grad)" />
+  <path
+    d="M32 14L36.7 27.3L50 32L36.7 36.7L32 50L27.3 36.7L14 32L27.3 27.3L32 14Z"
+    fill="#FFFFFF"
+  />
+</svg>

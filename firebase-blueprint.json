@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user identity profile stored strictly per user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSettings": {
+      "title": "WorkspaceSettings",
+      "description": "Per-user workspace preferences including theme, organization name, and default email tone.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "defaultEmailTone": { "type": "string", "enum": ["executive", "collaborative", "action_focused"] },
+        "organizationName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "theme", "defaultEmailTone", "organizationName", "updatedAt"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Analyzed meeting record with editable summary, department, topics, decisions, action items, questions, risks, and follow-up actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rawTranscript": { "type": "string", "maxLength": 120000 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "participants": { "type": "array" },
+        "topics": { "type": "array" },
+        "decisions": { "type": "array" },
+        "actionItems": { "type": "array" },
+        "unresolvedQuestions": { "type": "array" },
+        "risks": { "type": "array" },
+        "followUpActions": { "type": "array" },
+        "intelligenceScore": {
+          "type": "object",
+          "properties": {
+            "total": { "type": "number", "minimum": 0, "maximum": 100 },
+            "clarityOfObjectives": { "type": "object" },
+            "clearDecisions": { "type": "object" },
+            "assignedResponsibilities": { "type": "object" },
+            "definedDeadlines": { "type": "object" },
+            "resolutionOfPoints": { "type": "object" },
+            "improvementSuggestions": { "type": "array" },
+            "isAiEstimate": { "type": "boolean" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "date", "department", "rawTranscript", "summary", "participants", "topics", "decisions", "actionItems", "unresolvedQuestions", "risks", "followUpActions", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Operational task item supporting Kanban status, priority, goal category, tags, and subtasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "owner": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "deadline": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "completed"] },
+        "goalLabel": { "type": "string", "maxLength": 40 },
+        "tags": { "type": "array" },
+        "subtasks": { "type": "array" },
+        "sourceMeetingId": { "type": "string", "maxLength": 128 },
+        "sourceMeetingTitle": { "type": "string", "maxLength": 140 },
+        "sourceActionItemId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "description", "owner", "deadline", "priority", "status", "goalLabel", "tags", "subtasks", "sourceMeetingId", "sourceMeetingTitle", "sourceActionItemId", "createdAt", "updatedAt"]
+    },
+    "EmailDraft": {
+      "title": "EmailDraft",
+      "description": "Follow-up email draft prepared from a meeting record for manual review and export.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "meetingId": { "type": "string", "maxLength": 128 },
+        "meetingTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "recipients": { "type": "string", "maxLength": 300 },
+        "tone": { "type": "string", "enum": ["executive", "collaborative", "action_focused"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "meetingId", "meetingTitle", "subject", "recipients", "tone", "body", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Generated operational report grounded in workspace meetings and tasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["meeting", "task_progress", "weekly_summary"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "executiveSummary": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "sections": { "type": "array" },
+        "metricsSnapshot": { "type": "object" },
+        "meetingId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "executiveSummary", "sections", "metricsSnapshot", "meetingId", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit trail entry for user workspace actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["meeting", "task", "email", "report", "assistant", "account"] },
+        "detail": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "action", "category", "detail", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user identity profile isolated to the owning user."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSettings" },
+      "description": "Per-user workspace preferences stored under settings/preferences."
+    },
+    "/users/{userId}/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/Meeting" },
+      "description": "Saved meeting analyses belonging strictly to the owning user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Workspace tasks belonging strictly to the owning user."
+    },
+    "/users/{userId}/emails/{emailId}": {
+      "schema": { "$ref": "#/entities/EmailDraft" },
+      "description": "Follow-up email drafts belonging strictly to the owning user."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Generated operational reports belonging strictly to the owning user."
+    },
+    "/users/{userId}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Chronological activity trail belonging strictly to the owning user."
+    }
+  }
+}
