@@ -1,0 +1,32 @@
+node_modules/
+dist/
+build/
+coverage/
+.git/
+.gitignore
+.aistudio/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Never bake secrets or local env files into container images
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+credentials.json
+client_secret*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and local artifacts
+*.log
+.data/
+exports/
+backups/
+README.md

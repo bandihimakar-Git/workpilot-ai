@@ -232,7 +232,24 @@ Because WorkPilot AI includes a **protected Express backend** (`/api/ai/*`) that
 ### Build & Start Configuration
 - **Build Command**: `npm run build`
 - **Start Command**: `npm start` (runs `NODE_ENV=production tsx server.ts`, serving both `/api/*` and the compiled `dist/` frontend)
+- **Port Binding**: Reads `process.env.PORT` (defaults to `3000` locally; `Dockerfile` sets `8080` for Cloud Run) and listens on `0.0.0.0`.
 - **Health Check Endpoint**: `GET /api/health` → returns `{ "ok": true, "service": "WorkPilot AI", "auth": "firebase", "database": "firestore" }`
+
+### Quick Deploy Options
+- **Google Cloud Run (`Dockerfile` included)**:
+  ```bash
+  gcloud run deploy workpilot-ai \
+    --source . \
+    --region asia-southeast1 \
+    --allow-unauthenticated \
+    --set-env-vars NODE_ENV=production \
+    --set-secrets GEMINI_API_KEY=GEMINI_API_KEY:latest
+  ```
+  *(Or pass `GEMINI_API_KEY` via Cloud Run's Environment Variables / Secret Manager panel instead of committing it. Review Cloud Run free-tier quotas before deploying.)*
+- **Render (`render.yaml` included)**:
+  1. Push this repository to GitHub (`.gitignore` excludes `.env*` and private keys).
+  2. In Render, choose **New → Blueprint** and select your repository (`render.yaml` configures `plan: free`, `buildCommand: npm install && npm run build`, `startCommand: npm start`, and `healthCheckPath: /api/health`).
+  3. Enter `GEMINI_API_KEY` (and optional `APP_URL`) in the Render Environment panel—never in Git.
 
 ### Required Production Environment Variables
 Set these in your hosting provider's **Environment / Secrets** settings (never in Git):
