@@ -273,3 +273,30 @@ Set these in your hosting provider's **Environment / Secrets** settings (never i
 
 Independent student portfolio project by **Bandi Himakar** (B.Tech Computer Science, specializing in Artificial Intelligence & Machine Learning).
 Optional LinkedIn, GitHub, and public contact details can be configured in `src/config/siteConfig.ts`.
+
+
+## 📸 Project Screenshots
+
+### 1. Application Preview
+![Screenshot 1](./Screenshot%202026-12-22%20222513.png)
+
+### 2. Application Interface
+![Screenshot 2](./Screenshot%202026-12-23%20194446.png)
+
+### 3. Feature Preview
+![Screenshot 3](./Screenshot%202026-12-23%20194605.png)
+
+### 4. Workspace Preview
+![Screenshot 4](./Screenshot%202026-12-23%20194642.png)
+
+### 5. Application Features
+![Screenshot 5](./Screenshot%202026-12-23%20194819.png)
+
+### 6. Workspace Features
+![Screenshot 6](./Screenshot%202026-12-23%20195102.png)
+
+### 7. Feature Demonstration
+![Screenshot 7](./Screenshot%202026-12-23%20195123.png)
+
+### 8. Latest Application Preview
+![Screenshot 8](./Screenshot%202026-12-31%20200704.png)
